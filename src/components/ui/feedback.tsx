@@ -123,7 +123,7 @@ function ConfirmHost() {
             <button
               onClick={() => close(true)}
               className="w-full py-3.5 rounded-2xl text-[15px] font-semibold text-white active:scale-[0.98] transition-transform"
-              style={{ background: req.destructive ? "#B83A26" : "var(--primary)" }}
+              style={{ background: req.destructive ? "var(--danger)" : "var(--primary)" }}
             >
               {req.confirmLabel}
             </button>

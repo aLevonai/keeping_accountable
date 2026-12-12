@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, DM_Sans, Caveat, Amatic_SC } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { THEME_SCRIPT } from "@/utils/theme";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -46,8 +47,9 @@ export const metadata: Metadata = {
 
 // maximumScale stops iOS from auto-zooming into focused inputs; iOS still
 // allows pinch-zoom regardless (it ignores user-scalable for accessibility).
+// The theme colour (browser bar) is set by THEME_SCRIPT so it follows the
+// light/dark choice.
 export const viewport: Viewport = {
-  themeColor: "#F8F4F0",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -61,10 +63,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${instrumentSerif.variable} ${dmSans.variable} ${caveat.variable} ${amatic.variable} h-full`}
     >
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        {/* Applies the saved light/dark choice before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="h-full bg-background font-[family-name:var(--font-dm-sans)]">
         <Providers>{children}</Providers>

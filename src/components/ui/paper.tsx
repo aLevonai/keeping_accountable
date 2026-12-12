@@ -128,7 +128,7 @@ export function HandCheckbox({ checked, size = 24 }: { checked: boolean; size?: 
     <svg width={size} height={size} viewBox="0 0 26 26" fill="none" aria-hidden className="overflow-visible">
       <path
         d="M4 5 C 9 4, 15 4.6, 21 4 C 21.6 10, 22 16, 21 22 C 15 22.6, 9 21.6, 4.6 22 C 4 16, 4.5 10, 4 5 Z"
-        stroke="#6E6053"
+        stroke="var(--ink-mid)"
         strokeWidth="1.6"
         strokeLinejoin="round"
         fill={checked ? "rgba(90,138,106,0.08)" : "none"}
@@ -199,7 +199,7 @@ export function HandHeading({ children, count, className = "mt-9 mb-3" }: { chil
   return (
     <div className={`flex items-end gap-2 px-6 ${className}`}>
       <div className="relative">
-        <h2 className="font-hand text-[27px] leading-none text-[#3B332C]">{children}</h2>
+        <h2 className="font-hand text-[27px] leading-none text-[var(--ink)]">{children}</h2>
         <Squiggle className="absolute -bottom-2 left-0 w-full h-2" />
       </div>
       {count != null && (
@@ -241,7 +241,7 @@ export function Punches({ count, target, color }: { count: number; target: numbe
           style={
             i < count
               ? { background: color, boxShadow: `inset 0 -1px 1px rgba(0,0,0,0.18), 0 0 0 1.5px color-mix(in srgb, ${color} 25%, transparent)` }
-              : { background: "#EEE6DA", boxShadow: "inset 0 1.5px 2px rgba(60,40,20,0.35)" }
+              : { background: "var(--paper-line)", boxShadow: "inset 0 1.5px 2px rgba(60,40,20,0.35)" }
           }
         />
       ))}
@@ -271,7 +271,7 @@ export function InkStamp({
       style={{
         color,
         border: `${big ? 2.5 : 1.5}px solid ${color}`,
-        boxShadow: big ? `inset 0 0 0 2px #FBF7F1, inset 0 0 0 3px ${color}` : undefined,
+        boxShadow: big ? `inset 0 0 0 2px var(--paper-deep), inset 0 0 0 3px ${color}` : undefined,
         transform: `rotate(${rotate}deg)`,
         opacity: 0.85,
       }}
@@ -289,7 +289,7 @@ export function PostageStamp({ color, children, rotate = 4 }: { color: string; c
       className="relative w-[46px] h-[54px] p-[4px]"
       style={{
         // Perforated edge: a white stamp with scalloped holes on every side.
-        background: "radial-gradient(circle, transparent 2.2px, #FFFEFB 2.6px) -3px -3px / 7px 7px",
+        background: "radial-gradient(circle, transparent 2.2px, var(--paper) 2.6px) -3px -3px / 7px 7px",
         filter: "drop-shadow(0 1px 1px rgba(0,0,0,0.18))",
         transform: `rotate(${rotate}deg)`,
       }}
@@ -305,7 +305,7 @@ export function PostageStamp({ color, children, rotate = 4 }: { color: string; c
 }
 
 /** Circular postmark cancel, e.g. over a stamp when a dream is achieved. */
-export function Postmark({ label, date, color = "#6B4E3D", className = "" }: { label: string; date: string; color?: string; className?: string }) {
+export function Postmark({ label, date, color = "var(--ink-mid)", className = "" }: { label: string; date: string; color?: string; className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg aria-hidden width="92" height="92" viewBox="0 0 92 92" className={className} style={{ opacity: 0.8 }}>
@@ -336,7 +336,7 @@ export function Postmark({ label, date, color = "#6B4E3D", className = "" }: { l
 export function NotebookCard({ children, className = "", tilt = 0.4 }: { children: React.ReactNode; className?: string; tilt?: number }) {
   return (
     <div
-      className={`relative bg-[#FFFDF8] shadow-[0_2px_5px_rgba(60,40,20,0.1),0_14px_24px_-16px_rgba(60,40,20,0.35)] ${className}`}
+      className={`relative bg-[var(--paper)] shadow-[0_2px_5px_rgba(60,40,20,0.1),0_14px_24px_-16px_rgba(60,40,20,0.35)] ${className}`}
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       {children}

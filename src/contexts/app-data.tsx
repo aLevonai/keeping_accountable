@@ -143,6 +143,8 @@ function useRealtimeSync(coupleId: string | undefined, userId: string | undefine
         }
       )
       .on("postgres_changes", { event: "*", schema: "public", table: "completion_media" }, invalidateMemories)
+      // Reactions carry no couple_id either; RLS limits delivery to our couple.
+      .on("postgres_changes", { event: "*", schema: "public", table: "completion_reactions" }, invalidateMemories)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "dreams", filter: `couple_id=eq.${coupleId}` },

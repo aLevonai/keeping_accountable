@@ -18,24 +18,25 @@ import { useDreams } from "@/hooks/use-dreams";
 import { PaperPage, PaperHeader, NotebookCard, Tape, InkStamp, tornBottom } from "@/components/ui/paper";
 import { seeded } from "@/utils/seeded";
 import { confirmSheet, toast } from "@/components/ui/feedback";
+import { getThemePref, setThemePref, type ThemePref } from "@/utils/theme";
 
 // A photo-booth square for the passport, taped at a corner.
 function PassportPhoto({ name, who, tilt }: { name: string | null; who: "self" | "partner"; tilt: number }) {
   const tint = who === "self" ? "var(--primary)" : "var(--partner-accent)";
   return (
     <div className="relative" style={{ transform: `rotate(${tilt}deg)` }}>
-      <div className="bg-white p-[5px] pb-[18px] shadow-[0_2px_5px_rgba(60,40,20,0.18)]">
+      <div className="bg-[var(--photo-frame)] p-[5px] pb-[18px] shadow-[0_2px_5px_rgba(60,40,20,0.18)]">
         <div
           className="w-[86px] h-[86px] flex items-center justify-center"
           style={
             name
               ? { background: `linear-gradient(160deg, color-mix(in srgb, ${tint} 18%, white), color-mix(in srgb, ${tint} 34%, white))` }
-              : { background: "repeating-linear-gradient(45deg, #F2EDE8 0 6px, #EAE3DB 6px 12px)" }
+              : { background: "repeating-linear-gradient(45deg, var(--surface-alt) 0 6px, var(--paper-line) 6px 12px)" }
           }
         >
           <span
             className="font-[family-name:var(--font-instrument-serif)] italic text-[44px] leading-none"
-            style={{ color: name ? tint : "#B8AFA7" }}
+            style={{ color: name ? tint : "var(--ink-faint)" }}
           >
             {name ? getInitial(name) : "?"}
           </span>
@@ -52,6 +53,8 @@ function readBackfillDone() {
   try { return localStorage.getItem(BACKFILL_KEY) === "1"; } catch { return true; }
 }
 
+const noopThemeSubscribe = () => () => {};
+
 export default function ProfilePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -63,6 +66,9 @@ export default function ProfilePage() {
 
   const [displayName, setDisplayName] = useState("");
   const [editingName, setEditingName] = useState(false);
+  const storedTheme = useSyncExternalStore(noopThemeSubscribe, getThemePref, () => "system" as ThemePref);
+  const [pickedTheme, setThemePrefState] = useState<ThemePref | null>(null);
+  const themePref = pickedTheme ?? storedTheme;
   const [regenerating, setRegenerating] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const storedBackfillDone = useSyncExternalStore(noopSubscribe, readBackfillDone, () => true);
@@ -172,7 +178,7 @@ export default function ProfilePage() {
       {/* Passport */}
       <section className="relative mx-5 mt-6">
         <div
-          className="relative bg-[#FFFDF8] px-4 pt-3 pb-5 shadow-[0_2px_6px_rgba(60,40,20,0.14),0_18px_28px_-18px_rgba(60,40,20,0.4)]"
+          className="relative bg-[var(--paper)] px-4 pt-3 pb-5 shadow-[0_2px_6px_rgba(60,40,20,0.14),0_18px_28px_-18px_rgba(60,40,20,0.4)]"
           style={{ transform: "rotate(-0.6deg)" }}
         >
           <div className="flex items-center justify-between border-b border-dashed border-[rgba(138,115,94,0.35)] pb-2">
@@ -183,13 +189,13 @@ export default function ProfilePage() {
           <div className="flex items-start justify-center gap-4 mt-5">
             <div className="flex flex-col items-center">
               <PassportPhoto name={selfName} who="self" tilt={-3} />
-              <p className="font-hand text-[22px] leading-none text-[#3B332C] mt-3" dir="auto">{firstName(selfName, "You")}</p>
+              <p className="font-hand text-[22px] leading-none text-[var(--ink)] mt-3" dir="auto">{firstName(selfName, "You")}</p>
               <p className="font-mono text-[8px] tracking-[0.18em] uppercase text-muted mt-1">you</p>
             </div>
             <span className="font-[family-name:var(--font-instrument-serif)] italic text-[34px] text-primary mt-9">&amp;</span>
             <div className="flex flex-col items-center">
               <PassportPhoto name={partnerName} who="partner" tilt={2.5} />
-              <p className="font-hand text-[22px] leading-none text-[#3B332C] mt-3" dir="auto">
+              <p className="font-hand text-[22px] leading-none text-[var(--ink)] mt-3" dir="auto">
                 {partnerName ? firstName(partnerName, "Partner") : "waiting…"}
               </p>
               <p className="font-mono text-[8px] tracking-[0.18em] uppercase text-muted mt-1">partner</p>
@@ -197,7 +203,7 @@ export default function ProfilePage() {
           </div>
 
           {since && (
-            <p className="font-hand text-[20px] text-center text-[#6E6053] mt-4">
+            <p className="font-hand text-[20px] text-center text-[var(--ink-mid)] mt-4">
               together on CheckMate since {format(since, "MMMM d, yyyy")}
             </p>
           )}
@@ -215,14 +221,14 @@ export default function ProfilePage() {
       {/* Invite ticket (until the partner joins) */}
       {!partner && (
         <section className="mx-6 mt-8">
-          <div className="relative flex bg-[#FFF1B8] shadow-[0_2px_5px_rgba(60,40,20,0.14)] rotate-1">
+          <div className="relative flex bg-[var(--sticky-1)] shadow-[0_2px_5px_rgba(60,40,20,0.14)] rotate-1">
             <div className="flex-1 px-4 py-3.5 border-r-2 border-dashed border-[rgba(138,115,94,0.45)]">
-              <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#8A735E]">Admit one · your partner</p>
-              <p className="font-mono text-[20px] font-bold tracking-[0.1em] text-[#3B332C] mt-1">{inviteCode ?? "———"}</p>
+              <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--ink-soft)]">Admit one · your partner</p>
+              <p className="font-mono text-[20px] font-bold tracking-[0.1em] text-[var(--ink)] mt-1">{inviteCode ?? "———"}</p>
               <button
                 onClick={handleRegenerateCode}
                 disabled={regenerating}
-                className="font-hand text-[17px] text-[#8A735E] mt-1 disabled:opacity-40"
+                className="font-hand text-[17px] text-[var(--ink-soft)] mt-1 disabled:opacity-40"
               >
                 {regenerating ? "printing a new one…" : inviteCode ? "get a new code" : "create an invite code"}
               </button>
@@ -246,7 +252,7 @@ export default function ProfilePage() {
       <section className="mx-4 mt-9">
         <NotebookCard tilt={0.5}>
           <div aria-hidden className="absolute top-0 bottom-0 left-[40px] w-px bg-[rgba(214,120,120,0.5)]" />
-          <p className="font-hand text-[26px] leading-none text-[#3B332C] pl-[52px] pt-4 pb-3">settings</p>
+          <p className="font-hand text-[26px] leading-none text-[var(--ink)] pl-[52px] pt-4 pb-3">settings</p>
 
           <div className="border-t border-[rgba(120,160,200,0.32)] pl-[52px]">
             {editingName ? (
@@ -276,7 +282,7 @@ export default function ProfilePage() {
               >
                 <div>
                   <p className="text-[15px] text-foreground">Display name</p>
-                  <p className="font-hand text-[17px] leading-none text-[#8A7B6E]" dir="auto">{selfName}</p>
+                  <p className="font-hand text-[17px] leading-none text-[var(--ink-soft)]" dir="auto">{selfName}</p>
                 </div>
                 <ChevronRight size={16} className="text-muted" />
               </button>
@@ -288,9 +294,9 @@ export default function ProfilePage() {
               <div className="min-w-0 py-2">
                 <p className="text-[15px] text-foreground">Notifications</p>
                 {push.permissionDenied ? (
-                  <p className="text-[11px] text-[#B83A26] mt-0.5">Blocked. Allow notifications in your settings.</p>
+                  <p className="text-[11px] text-[var(--danger)] mt-0.5">Blocked. Allow notifications in your settings.</p>
                 ) : (
-                  <p className="font-hand text-[17px] leading-none text-[#8A7B6E]">
+                  <p className="font-hand text-[17px] leading-none text-[var(--ink-soft)]">
                     {push.subscribed ? "on for this device" : "hear when your partner checks in"}
                   </p>
                 )}
@@ -306,11 +312,33 @@ export default function ProfilePage() {
             </div>
           )}
 
+          <div className="border-t border-[rgba(120,160,200,0.32)] pl-[52px] pr-4 min-h-[58px] flex items-center justify-between gap-3">
+            <div className="min-w-0 py-2">
+              <p className="text-[15px] text-foreground">Appearance</p>
+              <p className="font-hand text-[17px] leading-none text-[var(--ink-soft)]">
+                {themePref === "system" ? "follows your phone" : themePref === "dark" ? "dark paper" : "light paper"}
+              </p>
+            </div>
+            <div role="radiogroup" aria-label="Appearance" className="flex flex-shrink-0 rounded-lg bg-surface-alt p-0.5">
+              {(["system", "light", "dark"] as const).map((p) => (
+                <button
+                  key={p}
+                  role="radio"
+                  aria-checked={themePref === p}
+                  onClick={() => { setThemePref(p); setThemePrefState(p); }}
+                  className={`px-2.5 py-1 text-[12px] rounded-md capitalize transition-colors ${themePref === p ? "bg-surface text-foreground font-semibold shadow-sm" : "text-muted"}`}
+                >
+                  {p === "system" ? "Auto" : p}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {!storedBackfillDone && !backfillDone && (
             <div className="border-t border-[rgba(120,160,200,0.32)] pl-[52px] pr-4 min-h-[58px] flex items-center justify-between gap-3">
               <div className="min-w-0 py-2">
                 <p className="text-[15px] text-foreground">Speed up journal photos</p>
-                <p className="font-hand text-[17px] leading-none text-[#8A7B6E]">
+                <p className="font-hand text-[17px] leading-none text-[var(--ink-soft)]">
                   {backfillProgress ? `${backfillProgress.done} / ${backfillProgress.total} processed…` : "thumbnails for older photos"}
                 </p>
               </div>
@@ -329,17 +357,17 @@ export default function ProfilePage() {
 
       {/* Account slip */}
       <section className="mx-8 mt-9" style={{ filter: "drop-shadow(0 2px 3px rgba(60,40,20,0.12))" }}>
-        <div className="bg-[#FFFDF8] px-4 pt-2 pb-5" style={{ clipPath: tornBottom("account-slip", 18), transform: "rotate(-1deg)" }}>
+        <div className="bg-[var(--paper)] px-4 pt-2 pb-5" style={{ clipPath: tornBottom("account-slip", 18), transform: "rotate(-1deg)" }}>
           {couple && (
             <button
               onClick={handleLeaveCouple}
               disabled={leaving}
-              className="w-full py-3 text-[15px] text-[#B83A26] text-left disabled:opacity-40 border-b border-dashed border-[rgba(138,115,94,0.3)]"
+              className="w-full py-3 text-[15px] text-[var(--danger)] text-left disabled:opacity-40 border-b border-dashed border-[rgba(138,115,94,0.3)]"
             >
               {leaving ? "Leaving…" : "Leave couple"}
             </button>
           )}
-          <button onClick={() => void signOut()} className="w-full py-3 text-[15px] text-[#B83A26] text-left">
+          <button onClick={() => void signOut()} className="w-full py-3 text-[15px] text-[var(--danger)] text-left">
             Sign out
           </button>
         </div>

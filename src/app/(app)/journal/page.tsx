@@ -147,12 +147,12 @@ function Journal() {
 
       {!hasItems ? (
         <div className="flex justify-center pt-16 px-10">
-          <div className="relative bg-[#FFF1B8] px-6 py-7 -rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[260px]">
+          <div className="relative bg-[var(--sticky-1)] px-6 py-7 -rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[260px]">
             <span className="absolute top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary" />
-            <p className="font-hand text-[24px] leading-tight text-[#3B332C] text-center">
+            <p className="font-hand text-[24px] leading-tight text-[var(--ink)] text-center">
               Your story starts with your first check-in.
             </p>
-            <p className="font-hand text-[17px] text-[#8A7B6E] text-center mt-2">Add a photo — it ends up here.</p>
+            <p className="font-hand text-[17px] text-[var(--ink-soft)] text-center mt-2">Add a photo — it ends up here.</p>
           </div>
         </div>
       ) : items.length === 0 ? (
@@ -186,6 +186,9 @@ function Journal() {
           onClose={() => setOpenId(null)}
           onDelete={handleDelete}
           onRemovePhoto={handleRemovePhoto}
+          onReact={(item, emoji) => {
+            if (item.kind === "checkin") void actions.react(item.c, emoji, item.c.goals?.title);
+          }}
         />
       )}
     </div>

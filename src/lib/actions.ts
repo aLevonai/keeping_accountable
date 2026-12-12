@@ -16,6 +16,8 @@ import type {
   JournalCompletion,
   MediaLite,
   Cadence,
+  ReactionEmoji,
+  ReactionLite,
 } from "@/types/database";
 
 // All writes go through here. Each one updates the query cache first
@@ -103,6 +105,33 @@ async function notifyPartner(title: string, body: string, url: string) {
   } catch {
     // best-effort
   }
+}
+
+// Sets (or clears, with null) one user's reaction on a check-in in every
+// cached list that shows it. Returns an undo.
+function patchReaction(qc: QueryClient, coupleId: string, completionId: string, userId: string, emoji: string | null) {
+  const apply = (c: CompletionWithMedia) => {
+    if (c.id !== completionId) return c;
+    const others = (c.completion_reactions ?? []).filter((r) => r.user_id !== userId);
+    const next: ReactionLite[] = emoji ? [...others, { user_id: userId, emoji }] : others;
+    return { ...c, completion_reactions: next };
+  };
+  const jKey = qk.journal(coupleId);
+  const prevJournal = qc.getQueryData<InfiniteData<JournalCompletion[]>>(jKey);
+  if (prevJournal) {
+    qc.setQueryData<InfiniteData<JournalCompletion[]>>(jKey, {
+      ...prevJournal,
+      pages: prevJournal.pages.map((p) => p.map((c) => apply(c) as JournalCompletion)),
+    });
+  }
+  const hist = qc.getQueriesData<CompletionWithMedia[]>({ queryKey: ["goal-history"] });
+  for (const [key, list] of hist) {
+    if (list) qc.setQueryData(key, list.map(apply));
+  }
+  return () => {
+    if (prevJournal) qc.setQueryData(jKey, prevJournal);
+    for (const [key, list] of hist) qc.setQueryData(key, list);
+  };
 }
 
 // ── Hook ──────────────────────────────────────────────────────────────────
@@ -478,7 +507,34 @@ export function useActions() {
     qc.invalidateQueries({ queryKey: qk.journal(coupleId) });
   }
 
+  // ── Reactions ──
+
+  /** Reacts to a check-in; tapping your current reaction again removes it. */
+  async function react(c: { id: string; goal_id: string; user_id: string; completion_reactions?: ReactionLite[] }, emoji: ReactionEmoji, goalTitle?: string) {
+    if (!userId) return;
+    const mine = c.completion_reactions?.find((r) => r.user_id === userId)?.emoji ?? null;
+    const next = mine === emoji ? null : emoji;
+    const undo = patchReaction(qc, coupleId, c.id, userId, next);
+    const { error } = next
+      ? await sb()
+          .from("completion_reactions")
+          .upsert({ completion_id: c.id, user_id: userId, emoji: next }, { onConflict: "completion_id,user_id" })
+      : await sb().from("completion_reactions").delete().eq("completion_id", c.id).eq("user_id", userId);
+    if (error) {
+      undo();
+      toast("Couldn't save your reaction. Try again.", { tone: "error" });
+      return;
+    }
+    refreshMemories(qc, coupleId, c.goal_id);
+    // Let your partner know, but only for a new reaction on their check-in.
+    if (next && !mine && partner && c.user_id !== userId) {
+      const what = goalTitle ? ` to "${goalTitle}"` : "";
+      void notifyPartner("CheckMate", `${selfName} reacted ${next}${what}`, `/journal?open=${c.id}`);
+    }
+  }
+
   return {
+    react,
     logCheckIn,
     quickCheckIn,
     deleteCheckIn,

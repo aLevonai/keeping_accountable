@@ -97,7 +97,7 @@ export function Toggle({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`w-11 h-6 rounded-full relative transition-colors flex-shrink-0 disabled:opacity-50 ${checked ? "bg-success" : "bg-[#B8AFA7]"}`}
+      className={`w-11 h-6 rounded-full relative transition-colors flex-shrink-0 disabled:opacity-50 ${checked ? "bg-success" : "bg-[var(--ink-faint)]"}`}
     >
       <span
         className={`absolute top-0.5 left-0 w-5 h-5 bg-white rounded-full shadow transition-transform ${checked ? "translate-x-[22px]" : "translate-x-0.5"}`}

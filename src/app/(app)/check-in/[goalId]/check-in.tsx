@@ -116,7 +116,7 @@ export function CheckIn({ goalId }: { goalId: string }) {
           {complete ? "Target hit!" : "Logged"}
         </p>
         <p className="text-[15px] text-foreground text-center font-medium">{goal.title}</p>
-        <p className="font-hand text-[21px] leading-tight text-[#6E6053] text-center">{line}</p>
+        <p className="font-hand text-[21px] leading-tight text-[var(--ink-mid)] text-center">{line}</p>
         {photo && <p className="font-hand text-[18px] text-muted text-center">your photo is on its way to the journal…</p>}
       </button>
     );
@@ -139,7 +139,7 @@ export function CheckIn({ goalId }: { goalId: string }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <div>
           {preview ? (
-            <div className="relative bg-white p-2.5 pb-8 -rotate-1 shadow-[0_2px_6px_rgba(60,40,20,0.16),0_16px_24px_-16px_rgba(60,40,20,0.4)]">
+            <div className="relative bg-[var(--photo-frame)] p-2.5 pb-8 -rotate-1 shadow-[0_2px_6px_rgba(60,40,20,0.16),0_16px_24px_-16px_rgba(60,40,20,0.4)]">
               <Tapes r={seeded(goalId + ":checkin")} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={preview} alt="Preview" className="w-full aspect-[4/3] object-cover" />
@@ -155,12 +155,12 @@ export function CheckIn({ goalId }: { goalId: string }) {
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="relative w-full bg-white p-2.5 pb-8 -rotate-1 shadow-[0_2px_6px_rgba(60,40,20,0.16),0_16px_24px_-16px_rgba(60,40,20,0.4)] active:scale-[0.98] transition-transform"
+              className="relative w-full bg-[var(--photo-frame)] p-2.5 pb-8 -rotate-1 shadow-[0_2px_6px_rgba(60,40,20,0.16),0_16px_24px_-16px_rgba(60,40,20,0.4)] active:scale-[0.98] transition-transform"
             >
               <Tapes r={seeded(goalId + ":checkin")} />
-              <span className="w-full aspect-[4/3] bg-[#EEE7DE] flex flex-col items-center justify-center gap-2">
-                <Camera size={26} className="text-[#8A7B6E]" strokeWidth={1.5} />
-                <span className="font-hand text-[21px] leading-none text-[#8A7B6E]">tap to add a photo</span>
+              <span className="w-full aspect-[4/3] bg-[var(--paper-line)] flex flex-col items-center justify-center gap-2">
+                <Camera size={26} className="text-[var(--ink-soft)]" strokeWidth={1.5} />
+                <span className="font-hand text-[21px] leading-none text-[var(--ink-soft)]">tap to add a photo</span>
               </span>
             </button>
           )}
@@ -168,7 +168,7 @@ export function CheckIn({ goalId }: { goalId: string }) {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="font-hand text-[20px] leading-none text-[#6E6053]">when?</span>
+          <span className="font-hand text-[20px] leading-none text-[var(--ink-mid)]">when?</span>
           <div className="flex gap-1.5 overflow-x-auto scrollbar-hide -mx-5 px-5">
             {days.map((d) => {
               const active = isSameDay(d, day);
@@ -193,8 +193,8 @@ export function CheckIn({ goalId }: { goalId: string }) {
         </div>
 
         <textarea
-          className="w-full px-4 pt-[6px] pb-2 font-hand text-[22px] leading-[30px] text-[#2F3A56] placeholder:text-[#B0A596] resize-none focus:outline-none shadow-[0_2px_5px_rgba(60,40,20,0.1)] border-l-[3px] border-l-[rgba(214,120,120,0.45)]"
-          style={{ background: "repeating-linear-gradient(#FFFDF8 0 29px, rgba(120,160,200,0.3) 29px 30px)" }}
+          className="w-full px-4 pt-[6px] pb-2 font-hand text-[22px] leading-[30px] text-[var(--hand-ink)] placeholder:text-[var(--ink-faint)] resize-none focus:outline-none shadow-[0_2px_5px_rgba(60,40,20,0.1)] border-l-[3px] border-l-[rgba(214,120,120,0.45)]"
+          style={{ background: "repeating-linear-gradient(var(--paper) 0 29px, rgba(120,160,200,0.3) 29px 30px)" }}
           onFocus={(e) => { e.currentTarget.style.borderColor = color; }}
           onBlur={(e) => { e.currentTarget.style.borderColor = ""; }}
           rows={3}

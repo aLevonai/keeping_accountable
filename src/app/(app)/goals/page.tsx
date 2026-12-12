@@ -53,9 +53,9 @@ function GoalCard({
         style={{
           // Index card: red header rule, faint blue lines below.
           background: p.isPartners
-            ? "linear-gradient(#F4F8FB 0 46px, rgba(74,122,155,0.35) 46px 47px, #F4F8FB 47px)"
-            : "linear-gradient(#FFFDF8 0 46px, rgba(214,120,120,0.45) 46px 47px, transparent 47px), repeating-linear-gradient(#FFFDF8 0 23px, rgba(120,160,200,0.22) 23px 24px)",
-          backgroundColor: p.isPartners ? "#F4F8FB" : "#FFFDF8",
+            ? "linear-gradient(var(--partner-paper) 0 46px, rgba(74,122,155,0.35) 46px 47px, var(--partner-paper) 47px)"
+            : "linear-gradient(var(--paper) 0 46px, rgba(214,120,120,0.45) 46px 47px, transparent 47px), repeating-linear-gradient(var(--paper) 0 23px, rgba(120,160,200,0.22) 23px 24px)",
+          backgroundColor: p.isPartners ? "var(--partner-paper)" : "var(--paper)",
         }}
       >
         {p.isPartners ? <Pin color="var(--partner-accent)" className="-top-1 left-1/2 -translate-x-1/2" /> : <Tapes r={r} />}
@@ -112,7 +112,7 @@ function GoalCard({
           )}
 
           <div className="flex items-end justify-between mt-2.5 min-h-[20px]">
-            <p className="font-hand text-[17px] leading-none text-[#8A7B6E]">
+            <p className="font-hand text-[17px] leading-none text-[var(--ink-soft)]">
               {goal.cadence === "once"
                 ? p.done ? "done for good" : "whenever you're ready"
                 : p.done
@@ -190,10 +190,10 @@ export default function GoalsPage() {
         <div className="flex justify-center pt-16">
           <Link
             href="/goals/new"
-            className="relative bg-[#FFF1B8] px-6 pt-7 pb-5 -rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[240px] text-center"
+            className="relative bg-[var(--sticky-1)] px-6 pt-7 pb-5 -rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[240px] text-center"
           >
             <Pin className="top-2 left-1/2 -translate-x-1/2" />
-            <p className="font-hand text-[24px] leading-tight text-[#3B332C]">No goals yet.</p>
+            <p className="font-hand text-[24px] leading-tight text-[var(--ink)]">No goals yet.</p>
             <p className="font-hand text-[19px] text-primary mt-1">add the first one →</p>
           </Link>
         </div>

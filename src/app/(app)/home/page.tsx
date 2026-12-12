@@ -57,7 +57,7 @@ function WeekPerson({ label, name, who, count, color }: {
     <div className="min-w-0">
       <div className="flex items-center gap-1.5">
         <Avatar name={name} who={who} size={18} />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E6053] truncate">{label}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-mid)] truncate">{label}</span>
       </div>
       <p className="font-hand text-[44px] leading-none mt-1" style={{ color }}>{count}</p>
       <div className="mt-1.5 min-h-[24px]">
@@ -92,12 +92,12 @@ function WeekCard({ mine, theirs, selfName, partner, allDone, hasGoals }: {
       {/* drop-shadow (not box-shadow) so the shadow follows the torn edge */}
       <div style={{ filter: "drop-shadow(0 3px 4px rgba(60,40,20,0.14))" }}>
         <div
-          className="bg-[#FFFEFB] px-5 pt-6 pb-9"
+          className="bg-[var(--paper)] px-5 pt-6 pb-9"
           style={{ transform: "rotate(-0.8deg)", clipPath: tornBottom("week-card") }}
         >
           <div className="flex items-end justify-between">
             <div className="relative">
-              <h2 className="font-hand text-[30px] leading-none text-[#3B332C]">this week</h2>
+              <h2 className="font-hand text-[30px] leading-none text-[var(--ink)]">this week</h2>
               <Squiggle className="absolute -bottom-2 left-0 w-full h-2" />
             </div>
             <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-muted mb-1">
@@ -118,7 +118,7 @@ function WeekCard({ mine, theirs, selfName, partner, allDone, hasGoals }: {
             )}
           </div>
 
-          <p className="font-hand text-[20px] leading-tight text-[#6E6053] mt-4">{line}</p>
+          <p className="font-hand text-[20px] leading-tight text-[var(--ink-mid)] mt-4">{line}</p>
         </div>
       </div>
       <Tape r={seeded("week-tape")} style={{ top: -9, left: "50%", transform: "translateX(-50%) rotate(-3deg)", width: 76 }} />
@@ -153,7 +153,7 @@ function GoalLine({ goal, userId, partnerId }: { goal: GoalWithCompletions; user
         >
           {goal.title}
         </p>
-        <p className="font-hand text-[17px] leading-tight text-[#8A7B6E]">{sub}{tag}</p>
+        <p className="font-hand text-[17px] leading-tight text-[var(--ink-soft)]">{sub}{tag}</p>
       </Link>
       <div className="pr-3 pl-2 flex-shrink-0">
         <CheckInButton goal={goal} subdued={p.myDone} size={30} />
@@ -167,13 +167,13 @@ function GoalsNotebook({ goals, userId, partnerId }: { goals: GoalWithCompletion
   return (
     <section className="relative mx-4 mt-9">
       <div
-        className="relative bg-[#FFFDF8] pt-4 pb-1 shadow-[0_2px_5px_rgba(60,40,20,0.1),0_14px_24px_-16px_rgba(60,40,20,0.35)]"
+        className="relative bg-[var(--paper)] pt-4 pb-1 shadow-[0_2px_5px_rgba(60,40,20,0.1),0_14px_24px_-16px_rgba(60,40,20,0.35)]"
         style={{ transform: "rotate(0.5deg)" }}
       >
         {/* Notebook margin */}
         <div aria-hidden className="absolute top-0 bottom-0 left-[48px] w-px bg-[rgba(214,120,120,0.5)]" />
         <div className="flex items-end justify-between pl-[60px] pr-4 pb-2.5">
-          <h2 className="font-hand text-[28px] leading-none text-[#3B332C]">our list</h2>
+          <h2 className="font-hand text-[28px] leading-none text-[var(--ink)]">our list</h2>
           <span className="font-mono text-[9px] tracking-[0.16em] uppercase text-muted mb-1">
             {doneCount}/{goals.length} done
           </span>
@@ -197,17 +197,17 @@ function LatestMemory({ c, author }: { c: JournalCompletion; author: string }) {
   return (
     <Link
       href={`/journal?open=${c.id}`}
-      className="relative block bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.32)] active:scale-[0.98] transition-transform"
+      className="relative block bg-[var(--paper)] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.32)] active:scale-[0.98] transition-transform"
       style={{ transform: `rotate(${between(r, -4, -1.5)}deg)` }}
     >
       <Tapes r={r} />
-      <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: String(aspect) }}>
+      <div className="overflow-hidden bg-[var(--paper-line)]" style={{ aspectRatio: String(aspect) }}>
         <Photo path={media.storage_path} thumb className="w-full h-full object-cover" />
       </div>
-      <p className="font-hand text-[18px] leading-[1.1] text-[#3B332C] mt-2 px-0.5 line-clamp-2" dir="auto">
+      <p className="font-hand text-[18px] leading-[1.1] text-[var(--ink)] mt-2 px-0.5 line-clamp-2" dir="auto">
         {c.goals?.title ?? "Check-in"}
       </p>
-      <p className="font-hand text-[15px] leading-none text-[#8A7B6E] mt-0.5 px-0.5">
+      <p className="font-hand text-[15px] leading-none text-[var(--ink-soft)] mt-0.5 px-0.5">
         {author} · {format(new Date(c.completed_at), "EEE")}
       </p>
     </Link>
@@ -219,21 +219,21 @@ function PartnerNote({ partner, goals, userId }: { partner: UserRow; goals: Goal
     <div
       className="relative px-3.5 pt-6 pb-4"
       style={{
-        background: "linear-gradient(180deg, #DCE8F2 0%, #DCE8F2 84%, #CEDCE8 100%)",
+        background: "linear-gradient(180deg, var(--partner-wash) 0%, var(--partner-wash) 84%, var(--partner-wash-deep) 100%)",
         boxShadow: "0 1px 2px rgba(0,0,0,0.08), 0 14px 18px -14px rgba(40,60,80,0.45)",
         borderBottomRightRadius: "18px 6px",
         transform: "rotate(2.2deg)",
       }}
     >
       <span aria-hidden className="absolute top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-partner-accent shadow-[0_1px_2px_rgba(0,0,0,0.3)]" />
-      <p className="font-hand text-[22px] leading-none text-[#2F4A5E]">{firstName(partner.display_name, "Partner")}&apos;s week</p>
+      <p className="font-hand text-[22px] leading-none text-[var(--partner-ink)]">{firstName(partner.display_name, "Partner")}&apos;s week</p>
       <ul className="mt-2.5 flex flex-col gap-2">
         {goals.map((g) => {
           const p = goalProgress(g, userId, partner.id);
           return (
             <li key={g.id}>
               <Link href={`/goals/${g.id}`} className="flex items-baseline gap-2 active:opacity-60">
-                <span className="text-[13px] text-[#2B3A46] flex-1 min-w-0 truncate" dir="auto">{g.title}</span>
+                <span className="text-[13px] text-[var(--partner-ink)] flex-1 min-w-0 truncate" dir="auto">{g.title}</span>
                 <span className="font-hand text-[18px] leading-none text-partner-accent flex-shrink-0">
                   {p.done ? "✓" : `${p.partnerCount}/${p.target}`}
                 </span>
@@ -258,15 +258,15 @@ function DreamTag({ dream, label }: { dream: DreamRow; label: string }) {
     >
       {/* String */}
       <svg aria-hidden width="40" height="28" viewBox="0 0 40 28" className="absolute top-0 left-1/2 -translate-x-1/2" fill="none">
-        <path d={`M20 26 C ${between(r, 8, 14)} 16, ${between(r, 26, 32)} 10, 20 0`} stroke="#A68A6B" strokeWidth="1.3" />
+        <path d={`M20 26 C ${between(r, 8, 14)} 16, ${between(r, 26, 32)} 10, 20 0`} stroke="var(--ink-faint)" strokeWidth="1.3" />
       </svg>
       <div
         className="relative kraft-paper px-3.5 pt-7 pb-3.5 min-h-[104px] shadow-[0_2px_4px_rgba(60,40,20,0.15)]"
         style={{ clipPath: "polygon(20% 0, 80% 0, 100% 16%, 100% 100%, 0 100%, 0 16%)" }}
       >
-        <span aria-hidden className="absolute top-2.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#F6F0E7] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]" />
-        <p className="font-mono text-[8px] tracking-[0.2em] uppercase text-[#8A735E]">{label}</p>
-        <p className="font-[family-name:var(--font-instrument-serif)] italic text-[19px] leading-[1.1] text-[#2B221B] mt-1 line-clamp-3" dir="auto">
+        <span aria-hidden className="absolute top-2.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[var(--paper-deep)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)]" />
+        <p className="font-mono text-[8px] tracking-[0.2em] uppercase text-[var(--ink-soft)]">{label}</p>
+        <p className="font-[family-name:var(--font-instrument-serif)] italic text-[19px] leading-[1.1] text-[var(--ink)] mt-1 line-clamp-3" dir="auto">
           {dream.title}
         </p>
       </div>
@@ -279,7 +279,7 @@ function DreamTags({ dreams, userId, partnerName }: { dreams: DreamRow[]; userId
   return (
     <section className="mt-11">
       <div className="px-6 flex items-end justify-between">
-        <h2 className="font-hand text-[28px] leading-none text-[#3B332C]">someday…</h2>
+        <h2 className="font-hand text-[28px] leading-none text-[var(--ink)]">someday…</h2>
         <Link href="/dreams" className="font-hand text-[18px] leading-none text-primary">all dreams →</Link>
       </div>
       <div data-no-swipe className="flex gap-4 overflow-x-auto scrollbar-hide px-5 pt-3 pb-5">
@@ -288,10 +288,10 @@ function DreamTags({ dreams, userId, partnerName }: { dreams: DreamRow[]; userId
         ))}
         <Link
           href="/dreams/new"
-          className="flex-shrink-0 w-[120px] mt-5 min-h-[104px] border-[1.5px] border-dashed border-[#C9B79F] flex items-center justify-center text-center px-3 active:scale-[0.97] transition-transform"
+          className="flex-shrink-0 w-[120px] mt-5 min-h-[104px] border-[1.5px] border-dashed border-[var(--ink-faint)] flex items-center justify-center text-center px-3 active:scale-[0.97] transition-transform"
           style={{ clipPath: "polygon(20% 0, 80% 0, 100% 16%, 100% 100%, 0 100%, 0 16%)" }}
         >
-          <span className="font-hand text-[19px] leading-tight text-[#8A735E]">+ add a dream</span>
+          <span className="font-hand text-[19px] leading-tight text-[var(--ink-soft)]">+ add a dream</span>
         </Link>
       </div>
     </section>
@@ -353,10 +353,10 @@ export default function HomePage() {
       {!partner && (
         <Link
           href="/profile"
-          className="relative block mx-10 mt-6 bg-[#FFF1B8] px-5 pt-6 pb-4 -rotate-1 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] active:scale-[0.99] transition-transform"
+          className="relative block mx-10 mt-6 bg-[var(--sticky-1)] px-5 pt-6 pb-4 -rotate-1 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] active:scale-[0.99] transition-transform"
         >
           <span aria-hidden className="absolute top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary" />
-          <p className="font-hand text-[23px] leading-tight text-[#3B332C]">Waiting for your partner…</p>
+          <p className="font-hand text-[23px] leading-tight text-[var(--ink)]">Waiting for your partner…</p>
           <p className="font-hand text-[18px] text-primary mt-1">send them the invite →</p>
         </Link>
       )}
@@ -376,10 +376,10 @@ export default function HomePage() {
         <div className="flex justify-center mt-10">
           <Link
             href="/goals/new"
-            className="relative bg-[#FFF1B8] px-6 pt-7 pb-5 rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[240px] text-center"
+            className="relative bg-[var(--sticky-1)] px-6 pt-7 pb-5 rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[240px] text-center"
           >
             <span aria-hidden className="absolute top-2 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-primary" />
-            <p className="font-hand text-[24px] leading-tight text-[#3B332C]">Nothing on the list yet.</p>
+            <p className="font-hand text-[24px] leading-tight text-[var(--ink)]">Nothing on the list yet.</p>
             <p className="font-hand text-[19px] text-primary mt-1">add your first goal →</p>
           </Link>
         </div>

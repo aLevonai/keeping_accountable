@@ -105,7 +105,7 @@ export async function fetchGoal(goalId: string): Promise<GoalWithCompletions | n
 export async function fetchGoalHistory(goalId: string): Promise<CompletionWithMedia[]> {
   const { data, error } = await supabase()
     .from("completions")
-    .select("id, goal_id, user_id, note, completed_at, completion_media(id, storage_path, width, height)")
+    .select("id, goal_id, user_id, note, completed_at, completion_media(id, storage_path, width, height), completion_reactions(user_id, emoji)")
     .eq("goal_id", goalId)
     .order("completed_at", { ascending: false });
   if (error) throw error;
@@ -143,7 +143,7 @@ export async function fetchJournalPage(
   let q = supabase()
     .from("completions")
     .select(
-      "id, goal_id, user_id, note, completed_at, goals!inner(title, color, couple_id), completion_media(id, storage_path, width, height)"
+      "id, goal_id, user_id, note, completed_at, goals!inner(title, color, couple_id), completion_media(id, storage_path, width, height), completion_reactions(user_id, emoji)"
     )
     .eq("goals.couple_id", coupleId)
     .order("completed_at", { ascending: false })

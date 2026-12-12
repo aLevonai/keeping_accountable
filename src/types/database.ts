@@ -281,9 +281,14 @@ export type GoalWithCompletions = GoalRow & {
 
 export type MediaLite = Pick<CompletionMediaRow, "id" | "storage_path" | "width" | "height">;
 
+export const REACTIONS = ["❤️", "🔥", "👏", "😂", "🥹"] as const;
+export type ReactionEmoji = (typeof REACTIONS)[number];
+export type ReactionLite = { user_id: string; emoji: string };
+
 export type CompletionWithMedia = CompletionLite & {
   note: string | null;
   completion_media: MediaLite[];
+  completion_reactions?: ReactionLite[];
 };
 
 export type JournalCompletion = CompletionWithMedia & {

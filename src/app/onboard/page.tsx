@@ -181,7 +181,7 @@ export default function OnboardPage() {
     return shell(
       <div className="w-full flex flex-col gap-4">
         <div className="mb-2">{title("Connect with your partner")}</div>
-        {error && <p className="text-[13px] text-[#B83A26] text-center">{error}</p>}
+        {error && <p className="text-[13px] text-[var(--danger)] text-center">{error}</p>}
         <button
           onClick={handleCreateCouple}
           disabled={loading}
@@ -243,7 +243,7 @@ export default function OnboardPage() {
           autoCapitalize="characters"
           className={`${inputClass} text-center text-[20px] font-bold tracking-[0.14em] uppercase placeholder:normal-case placeholder:tracking-normal`}
         />
-        {error && <p className="text-[13px] text-[#B83A26] mt-1.5">{error}</p>}
+        {error && <p className="text-[13px] text-[var(--danger)] mt-1.5">{error}</p>}
       </div>
       <button onClick={handleJoinCouple} disabled={!inviteCode.trim() || loading} className={primaryButton}>
         {loading ? "Joining…" : "Join"}

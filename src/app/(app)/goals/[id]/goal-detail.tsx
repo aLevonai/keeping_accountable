@@ -138,30 +138,30 @@ function HistoryCard({
 
   return (
     <div
-      className={`relative ${media || uploading ? "bg-white p-2 pb-1" : "bg-[#FFFDF8]"} shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.28)]`}
+      className={`relative ${media || uploading ? "bg-[var(--photo-frame)] p-2 pb-1" : "bg-[var(--paper)]"} shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.28)]`}
       style={{
         transform: `rotate(${between(r, -1.4, 1.4)}deg)`,
-        ...(media || uploading ? {} : { backgroundImage: "repeating-linear-gradient(#FFFDF8 0 23px, rgba(120,160,200,0.25) 23px 24px)" }),
+        ...(media || uploading ? {} : { backgroundImage: "repeating-linear-gradient(var(--paper) 0 23px, rgba(120,160,200,0.25) 23px 24px)" }),
       }}
     >
       {media ? (
         <>
           <Tapes r={r} />
-          <div className="relative bg-[#EDE6DD] max-h-[420px] overflow-hidden" style={{ aspectRatio: aspect }}>
+          <div className="relative bg-[var(--paper-line)] max-h-[420px] overflow-hidden" style={{ aspectRatio: aspect }}>
             <Photo path={media.storage_path} alt="Check-in photo" className="w-full h-full object-cover" />
           </div>
         </>
       ) : uploading ? (
-        <div className="py-6 text-center font-hand text-[18px] text-muted bg-gradient-to-br from-[#E7E1DA] to-[#CFC6BC] animate-pulse">developing…</div>
+        <div className="py-6 text-center font-hand text-[18px] text-muted bg-gradient-to-br from-[var(--paper-line)] to-[var(--ink-faint)] animate-pulse">developing…</div>
       ) : null}
       <div className="px-2 py-2 flex items-center gap-2">
         {showAuthor && (
           <Avatar name={isOwn ? selfName : partnerName} who={isOwn ? "self" : "partner"} color={chipColor} />
         )}
         {c.note ? (
-          <p className="font-hand text-[18px] leading-tight text-[#3B332C] flex-1 min-w-0" dir="auto">{c.note}</p>
+          <p className="font-hand text-[18px] leading-tight text-[var(--ink)] flex-1 min-w-0" dir="auto">{c.note}</p>
         ) : (
-          <p className="font-hand text-[17px] leading-tight text-[#8A7B6E] flex-1 min-w-0">checked in</p>
+          <p className="font-hand text-[17px] leading-tight text-[var(--ink-soft)] flex-1 min-w-0">checked in</p>
         )}
         <p className="font-mono text-[9px] tracking-[0.1em] uppercase text-muted flex-shrink-0">{format(new Date(c.completed_at), "EEE d MMM · HH:mm")}</p>
         {isOwn && (
@@ -284,7 +284,7 @@ export function GoalDetail({ id }: { id: string }) {
             <Link
               href={`/goals/${goal.id}/edit`}
               aria-label="Edit goal"
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-[#FFFDF8] shadow-[0_1px_3px_rgba(60,40,20,0.15)] active:scale-95 transition-transform"
+              className="w-9 h-9 flex items-center justify-center rounded-full bg-[var(--paper)] shadow-[0_1px_3px_rgba(60,40,20,0.15)] active:scale-95 transition-transform"
             >
               <Pencil size={15} className="text-muted" />
             </Link>
@@ -364,7 +364,7 @@ export function GoalDetail({ id }: { id: string }) {
           <button
             onClick={handleNudge}
             disabled={nudgeSent}
-            className="flex items-center justify-center gap-2 w-full bg-[#DCE8F2] text-[#2F4A5E] py-3 rounded-2xl shadow-[0_1px_3px_rgba(40,60,80,0.15)] active:scale-[0.98] transition-all disabled:opacity-60"
+            className="flex items-center justify-center gap-2 w-full bg-[var(--partner-wash)] text-[var(--partner-ink)] py-3 rounded-2xl shadow-[0_1px_3px_rgba(40,60,80,0.15)] active:scale-[0.98] transition-all disabled:opacity-60"
           >
             <span className="font-hand text-[20px] leading-none">{nudgeSent ? "nudge sent ✓" : `nudge ${partnerFirst}`}</span>
           </button>
@@ -377,7 +377,7 @@ export function GoalDetail({ id }: { id: string }) {
         {history.isPending && goal.completions.length > 0 ? (
           <div className="flex flex-col gap-2.5">
             {goal.completions.slice(-3).map((c) => (
-              <div key={c.id} className="h-12 bg-[#FFFDF8] shadow-sm animate-pulse" />
+              <div key={c.id} className="h-12 bg-[var(--paper)] shadow-sm animate-pulse" />
             ))}
           </div>
         ) : periodGroups.length === 0 ? (
@@ -387,7 +387,7 @@ export function GoalDetail({ id }: { id: string }) {
             {periodGroups.map((group) => (
               <div key={group.key}>
                 <div className="flex items-baseline gap-2 mb-3">
-                  <span className="font-hand text-[21px] leading-none text-[#3B332C]">{group.label}</span>
+                  <span className="font-hand text-[21px] leading-none text-[var(--ink)]">{group.label}</span>
                   <span className="font-mono text-[9px] tracking-[0.14em] text-muted">
                     {group.items.length}/{p.target}
                   </span>
@@ -415,7 +415,7 @@ export function GoalDetail({ id }: { id: string }) {
       {isOwnerOrShared && (
         <div className="px-5 pb-8 mt-auto flex flex-col items-center gap-1">
           <button onClick={handleArchive} className="text-muted text-xs py-2 px-4 active:opacity-60">Archive this goal</button>
-          <button onClick={handleDelete} className="text-[#B83A26] text-xs py-2 px-4 active:opacity-60">Delete this goal</button>
+          <button onClick={handleDelete} className="text-[var(--danger)] text-xs py-2 px-4 active:opacity-60">Delete this goal</button>
         </div>
       )}
 
@@ -444,7 +444,7 @@ export function GoalDetail({ id }: { id: string }) {
             )}
             <button
               onClick={() => handleDeleteCheckIn(menuFor)}
-              className="flex items-center gap-3 px-3 py-3.5 text-[15px] text-[#B83A26] rounded-xl active:bg-surface-alt"
+              className="flex items-center gap-3 px-3 py-3.5 text-[15px] text-[var(--danger)] rounded-xl active:bg-surface-alt"
             >
               <span className="w-[18px] text-center">×</span>
               Delete check-in

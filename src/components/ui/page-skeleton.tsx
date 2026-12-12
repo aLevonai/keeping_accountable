@@ -95,7 +95,7 @@ export function JournalSkeleton() {
       <div className="flex gap-2.5">
         <div className="flex-1 flex flex-col gap-2.5">
           {[0, 1].map((i) => (
-            <div key={i} className="bg-white rounded-sm p-2 pb-6 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
+            <div key={i} className="bg-[var(--photo-frame)] rounded-sm p-2 pb-6 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
               <Bone className="w-full aspect-square rounded-none" />
               <div className="mt-2 flex flex-col gap-1">
                 <Bone className="h-2 w-20 rounded-full" />
@@ -106,7 +106,7 @@ export function JournalSkeleton() {
         </div>
         <div className="flex-1 flex flex-col gap-2.5 pt-6">
           {[0, 1].map((i) => (
-            <div key={i} className="bg-white rounded-sm p-2 pb-6 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
+            <div key={i} className="bg-[var(--photo-frame)] rounded-sm p-2 pb-6 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
               <Bone className="w-full aspect-square rounded-none" />
               <div className="mt-2 flex flex-col gap-1">
                 <Bone className="h-2 w-16 rounded-full" />

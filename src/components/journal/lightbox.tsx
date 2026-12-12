@@ -7,6 +7,7 @@ import { X, Trash2, ImageOff } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
 import { authorName, type JournalItem, type People } from "@/components/journal/scrapbook";
 import { useScrollLock } from "@/utils/scroll-lock";
+import { REACTIONS, type ReactionEmoji } from "@/types/database";
 
 // Full-screen viewer for journal entries: swipe sideways between entries,
 // swipe down (or tap ×) to close.
@@ -18,6 +19,7 @@ export function Lightbox({
   onClose,
   onDelete,
   onRemovePhoto,
+  onReact,
 }: {
   items: JournalItem[];
   index: number;
@@ -26,6 +28,7 @@ export function Lightbox({
   onClose: () => void;
   onDelete: (item: JournalItem) => void;
   onRemovePhoto: (item: JournalItem) => void;
+  onReact?: (item: JournalItem, emoji: ReactionEmoji) => void;
 }) {
   const [drag, setDrag] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
@@ -89,7 +92,7 @@ export function Lightbox({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[85] flex flex-col text-[#F6EFE7] overscroll-contain"
+      className="fixed inset-0 z-[85] flex flex-col text-[#F6F0E7] overscroll-contain"
       // The viewer handles its own swipes; stop them from also dragging the
       // journal page underneath.
       style={{ background: `rgba(20,16,13,${fade})`, touchAction: "none" }}
@@ -101,7 +104,7 @@ export function Lightbox({
       onTouchEnd={onTouchEnd}
     >
       <div className="flex items-center justify-between px-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
-        <span className="font-mono text-[11px] tracking-[0.14em] text-[#BFAF9F]">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-[#B8AFA7]">
           {index + 1} / {items.length}
         </span>
         <button onClick={onClose} aria-label="Close" className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 active:bg-white/20">
@@ -123,7 +126,7 @@ export function Lightbox({
             <Photo path={photoPath} eager className="relative max-w-full max-h-full object-contain" />
           </div>
         ) : (
-          <div className="w-full max-w-[380px] bg-[#FFFDF8] text-[#2F3A56] px-6 py-8 shadow-2xl -rotate-1">
+          <div className="w-full max-w-[380px] bg-[var(--paper)] text-[var(--hand-ink)] px-6 py-8 shadow-2xl -rotate-1">
             <p className="font-hand text-[30px] leading-[1.15] text-center" dir="auto">{note || title}</p>
           </div>
         )}
@@ -135,10 +138,18 @@ export function Lightbox({
         )}
         <p className="font-[family-name:var(--font-instrument-serif)] italic text-[24px] leading-tight" dir="auto">{title}</p>
         {note && photoPath && (
-          <p className="font-hand text-[21px] leading-snug text-[#E9DDD0] mt-1" dir="auto">“{note}”</p>
+          <p className="font-hand text-[21px] leading-snug text-[#EDE6DD] mt-1" dir="auto">“{note}”</p>
+        )}
+        {item.kind === "checkin" && onReact && (
+          <ReactionBar
+            reactions={item.c.completion_reactions ?? []}
+            selfId={people.selfId}
+            partnerName={people.partnerName}
+            onPick={(e) => onReact(item, e)}
+          />
         )}
         <div className="flex items-center gap-3 mt-2">
-          <p className="text-[12px] text-[#BFAF9F] flex-1">{authorName(item, people)} · {when}</p>
+          <p className="text-[12px] text-[#B8AFA7] flex-1">{authorName(item, people)} · {when}</p>
           {isOwn && item.kind === "checkin" && (
             <>
               {photoPath && (
@@ -163,5 +174,46 @@ export function Lightbox({
       </div>
     </div>,
     document.body
+  );
+}
+
+// One reaction each: tap to set, tap the same one again to take it back.
+function ReactionBar({
+  reactions,
+  selfId,
+  partnerName,
+  onPick,
+}: {
+  reactions: { user_id: string; emoji: string }[];
+  selfId?: string;
+  partnerName: string;
+  onPick: (emoji: ReactionEmoji) => void;
+}) {
+  const mine = (selfId ? reactions.find((r) => r.user_id === selfId)?.emoji : undefined);
+  const theirs = (selfId ? reactions.find((r) => r.user_id !== selfId)?.emoji : undefined);
+  return (
+    <div className="flex items-center gap-1.5 mt-3" onTouchStart={(e) => e.stopPropagation()}>
+      {REACTIONS.map((e) => {
+        const on = mine === e;
+        return (
+          <button
+            key={e}
+            onClick={() => onPick(e)}
+            aria-label={on ? `Remove ${e}` : `React ${e}`}
+            aria-pressed={on}
+            className={`w-10 h-10 flex items-center justify-center rounded-full text-[20px] transition-transform active:scale-90 ${
+              on ? "bg-white/30 ring-1 ring-white/60 scale-110" : "bg-white/10"
+            }`}
+          >
+            {e}
+          </button>
+        );
+      })}
+      {theirs && (
+        <span className="ml-auto text-[12px] text-[#B8AFA7] whitespace-nowrap">
+          {partnerName} {theirs}
+        </span>
+      )}
+    </div>
   );
 }

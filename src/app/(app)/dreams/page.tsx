@@ -38,7 +38,7 @@ function DreamPostcard({
   const isMine = dream.owner_id === userId;
   const isAchieved = dream.achieved_at !== null;
   const canEdit = isShared || isMine;
-  const stampColor = isShared ? "var(--primary)" : isMine ? "#8A7B6E" : "var(--partner-accent)";
+  const stampColor = isShared ? "var(--primary)" : isMine ? "var(--ink-soft)" : "var(--partner-accent)";
   const owner = isShared ? "together" : isMine ? "yours" : `${partnerName}'s`;
   const stampLetter = isShared ? "✦" : getInitial(isMine ? selfName : partnerName);
 
@@ -62,7 +62,7 @@ function DreamPostcard({
 
   return (
     <article className="relative mx-5 mb-7" style={{ transform: `rotate(${between(r, -1.6, 1.6)}deg)` }}>
-      <div className="relative bg-[#FBF6EE] px-4 pt-4 pb-3.5 shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
+      <div className="relative bg-[var(--paper)] px-4 pt-4 pb-3.5 shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
         {/* Postcard divider + address lines on the right half */}
         <div aria-hidden className="absolute top-4 bottom-14 left-[60%] w-px bg-[rgba(138,115,94,0.25)]" />
         <div aria-hidden className="absolute right-4 left-[64%] top-[78px] flex flex-col gap-[14px]">
@@ -81,15 +81,15 @@ function DreamPostcard({
         </div>
 
         <div className="w-[58%] min-h-[96px]">
-          <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#8A735E]">{owner}</p>
+          <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--ink-soft)]">{owner}</p>
           <h3
-            className={`font-[family-name:var(--font-instrument-serif)] italic text-[25px] leading-[1.05] mt-1 ${isAchieved ? "text-[#6E6053]" : "text-[#2B221B]"}`}
+            className={`font-[family-name:var(--font-instrument-serif)] italic text-[25px] leading-[1.05] mt-1 ${isAchieved ? "text-[var(--ink-mid)]" : "text-[var(--ink)]"}`}
             dir="auto"
           >
             {dream.title}
           </h3>
           {dream.note && (
-            <p className="font-hand text-[18px] leading-[1.15] text-[#5A4E44] mt-1.5 line-clamp-3" dir="auto">
+            <p className="font-hand text-[18px] leading-[1.15] text-[var(--ink-mid)] mt-1.5 line-clamp-3" dir="auto">
               {dream.note}
             </p>
           )}
@@ -122,14 +122,14 @@ function DreamPostcard({
                   <Link
                     href={`/dreams/${dream.id}/edit`}
                     aria-label={`Edit ${dream.title}`}
-                    className="w-8 h-8 flex items-center justify-center rounded-full text-[#8A735E] active:bg-black/5"
+                    className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--ink-soft)] active:bg-black/5"
                   >
                     <Pencil size={14} />
                   </Link>
                   <button
                     onClick={handleDelete}
                     aria-label={`Delete ${dream.title}`}
-                    className="w-8 h-8 flex items-center justify-center rounded-full text-[#B83A26] active:bg-black/5"
+                    className="w-8 h-8 flex items-center justify-center rounded-full text-[var(--danger)] active:bg-black/5"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -147,7 +147,7 @@ function DreamsSkeleton() {
   return (
     <div className="flex flex-col gap-6 mt-8 px-5">
       {[1, 2].map((i) => (
-        <div key={i} className="bg-[#FBF6EE] h-[150px] animate-pulse shadow-sm" />
+        <div key={i} className="bg-[var(--paper)] h-[150px] animate-pulse shadow-sm" />
       ))}
     </div>
   );
@@ -199,10 +199,10 @@ export default function DreamsPage() {
               aria-selected={on}
               onClick={() => setFilter(key)}
               className={`relative -mb-px px-4 pt-2 pb-1.5 rounded-t-[10px] border border-b-0 transition-colors ${
-                on ? "bg-[#FBF6EE] border-[rgba(138,115,94,0.3)]" : "bg-transparent border-transparent"
+                on ? "bg-[var(--paper)] border-[rgba(138,115,94,0.3)]" : "bg-transparent border-transparent"
               }`}
             >
-              <span className={`font-hand text-[21px] leading-none ${on ? "text-[#3B332C]" : "text-muted"}`}>
+              <span className={`font-hand text-[21px] leading-none ${on ? "text-[var(--ink)]" : "text-muted"}`}>
                 {key === "active" ? "someday" : "came true"}
               </span>
               <span className="font-mono text-[9px] text-muted ml-1.5">{counts[key]}</span>
@@ -215,9 +215,9 @@ export default function DreamsPage() {
         <DreamsSkeleton />
       ) : filtered.length === 0 ? (
         <div className="flex justify-center pt-14">
-          <div className="relative bg-[#FFF1B8] px-6 pt-7 pb-5 rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[250px] text-center">
+          <div className="relative bg-[var(--sticky-1)] px-6 pt-7 pb-5 rotate-2 shadow-[0_14px_18px_-14px_rgba(60,40,20,0.45)] max-w-[250px] text-center">
             <Pin className="top-2 left-1/2 -translate-x-1/2" />
-            <p className="font-hand text-[24px] leading-tight text-[#3B332C]">
+            <p className="font-hand text-[24px] leading-tight text-[var(--ink)]">
               {filter === "active" ? "No dreams yet." : "Nothing's come true yet — soon."}
             </p>
             {filter === "active" && (

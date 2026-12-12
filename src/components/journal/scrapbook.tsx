@@ -56,8 +56,8 @@ function captionBits(item: CardProps["item"], people: People) {
 
 function Developing({ aspect }: { aspect: string }) {
   return (
-    <div className="w-full flex items-center justify-center bg-gradient-to-br from-[#E7E1DA] to-[#CFC6BC] animate-pulse" style={{ aspectRatio: aspect }}>
-      <span className="font-hand text-[18px] text-[#8A7B6E]">developing…</span>
+    <div className="w-full flex items-center justify-center bg-gradient-to-br from-[var(--paper-line)] to-[var(--ink-faint)] animate-pulse" style={{ aspectRatio: aspect }}>
+      <span className="font-hand text-[18px] text-[var(--ink-soft)]">developing…</span>
     </div>
   );
 }
@@ -79,20 +79,20 @@ function Polaroid({ item, people, onOpen }: CardProps) {
   const { name, day, goal, note } = captionBits(item, people);
   const aspect = photoAspect(item, r);
   return (
-    <button onClick={onOpen} className="relative block w-full text-left bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
+    <button onClick={onOpen} className="relative block w-full text-left bg-[var(--paper)] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
       <Tapes r={r} />
       {media ? (
-        <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
+        <div className="overflow-hidden bg-[var(--paper-line)]" style={{ aspectRatio: aspect }}>
           <Photo path={media.storage_path} thumb className="w-full h-full object-cover" />
         </div>
       ) : uploading ? (
         <Developing aspect={aspect} />
       ) : null}
       <div className="px-1 pt-2">
-        <p className={`${handText} text-[19px] text-[#3B332C] line-clamp-2`} dir="auto">{goal}</p>
-        <p className={`${handText} text-[15px] text-[#8A7B6E] mt-0.5`}>{name} · {day}</p>
+        <p className={`${handText} text-[19px] text-[var(--ink)] line-clamp-2`} dir="auto">{goal}</p>
+        <p className={`${handText} text-[15px] text-[var(--ink-soft)] mt-0.5`}>{name} · {day}</p>
         {note && (
-          <p className={`${handText} text-[16px] text-[#5A4E44] mt-1 line-clamp-3`} dir="auto">“{note}”</p>
+          <p className={`${handText} text-[16px] text-[var(--ink-mid)] mt-1 line-clamp-3`} dir="auto">“{note}”</p>
         )}
       </div>
     </button>
@@ -108,10 +108,10 @@ function Print({ item, people, onOpen }: CardProps) {
   const labelTilt = between(r, -4, 3);
   return (
     <button onClick={onOpen} className="relative block w-full text-left">
-      <div className="relative bg-white p-[4px] shadow-[0_1px_2px_rgba(60,40,20,0.18),0_6px_10px_-6px_rgba(60,40,20,0.32)]">
+      <div className="relative bg-[var(--photo-frame)] p-[4px] shadow-[0_1px_2px_rgba(60,40,20,0.18),0_6px_10px_-6px_rgba(60,40,20,0.32)]">
         <Tapes r={r} />
         {media ? (
-          <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
+          <div className="overflow-hidden bg-[var(--paper-line)]" style={{ aspectRatio: aspect }}>
             <Photo path={media.storage_path} thumb className="w-full h-full object-cover" />
           </div>
         ) : uploading ? (
@@ -120,21 +120,21 @@ function Print({ item, people, onOpen }: CardProps) {
       </div>
       {/* Label-maker strip */}
       <div
-        className="relative -mt-2.5 ml-2 inline-block bg-[#2B2522] text-[#F4EDE4] px-2 py-[3px] shadow-sm max-w-[92%]"
+        className="relative -mt-2.5 ml-2 inline-block bg-[var(--ink)] text-[var(--paper-deep)] px-2 py-[3px] shadow-sm max-w-[92%]"
         style={{ transform: `rotate(${labelTilt}deg)` }}
       >
         <span className="block truncate font-mono text-[9px] tracking-[0.14em] uppercase">{goal} · {day}</span>
       </div>
       {note && (
-        <p className={`${handText} text-[16px] text-[#4A3F36] mt-1.5 px-1 line-clamp-3`} dir="auto">
-          {note} <span className="text-[#8A7B6E] text-[14px]">— {name}</span>
+        <p className={`${handText} text-[16px] text-[var(--ink)] mt-1.5 px-1 line-clamp-3`} dir="auto">
+          {note} <span className="text-[var(--ink-soft)] text-[14px]">— {name}</span>
         </p>
       )}
     </button>
   );
 }
 
-export const STICKY = ["#FFF1B8", "#FAD9CF", "#D6EDDC", "#D7E6F2", "#EFE0F5"] as const;
+export const STICKY = ["var(--sticky-1)", "var(--sticky-2)", "var(--sticky-3)", "var(--sticky-4)", "var(--sticky-5)"] as const;
 
 function IndexCard({ item, people, onOpen }: CardProps) {
   const r = seeded(item.id + ":card");
@@ -145,14 +145,14 @@ function IndexCard({ item, people, onOpen }: CardProps) {
       className="relative block w-full text-left px-3 pt-2.5 pb-3 shadow-[0_1px_3px_rgba(60,40,20,0.14)]"
       style={{
         background:
-          "linear-gradient(90deg, transparent 20px, rgba(214,120,120,0.45) 20px 21px, transparent 21px), repeating-linear-gradient(#FFFDF8 0 21px, rgba(120,160,200,0.32) 21px 22px)",
-        backgroundColor: "#FFFDF8",
+          "linear-gradient(90deg, transparent 20px, rgba(214,120,120,0.45) 20px 21px, transparent 21px), repeating-linear-gradient(var(--paper) 0 21px, rgba(120,160,200,0.32) 21px 22px)",
+        backgroundColor: "var(--paper)",
       }}
     >
       {r() < 0.5 ? <Tapes r={r} /> : <PaperClip />}
-      <p className="pl-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[#8A7B6E] leading-[22px] truncate">{goal}</p>
-      <p className={`pl-4 font-hand text-[18px] text-[#2F3A56] leading-[22px] line-clamp-5`} dir="auto">{note}</p>
-      <p className="pl-4 font-hand text-[15px] text-[#8A7B6E] leading-[22px] text-right">— {name}, {day}</p>
+      <p className="pl-4 font-mono text-[9px] tracking-[0.14em] uppercase text-[var(--ink-soft)] leading-[22px] truncate">{goal}</p>
+      <p className={`pl-4 font-hand text-[18px] text-[var(--hand-ink)] leading-[22px] line-clamp-5`} dir="auto">{note}</p>
+      <p className="pl-4 font-hand text-[15px] text-[var(--ink-soft)] leading-[22px] text-right">— {name}, {day}</p>
     </button>
   );
 }
@@ -172,9 +172,9 @@ function StickyNote({ item, people, onOpen }: CardProps) {
       }}
     >
       <span aria-hidden className="absolute top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#C4704F] shadow-[0_1px_2px_rgba(0,0,0,0.3)]" />
-      <p className={`${handText} text-[19px] text-[#3B332C] line-clamp-5`} dir="auto">{note}</p>
-      <p className={`${handText} text-[15px] text-[#6E6053] mt-2`}>{goal}</p>
-      <p className={`${handText} text-[14px] text-[#8A7B6E]`}>{name} · {day}</p>
+      <p className={`${handText} text-[19px] text-[var(--ink)] line-clamp-5`} dir="auto">{note}</p>
+      <p className={`${handText} text-[15px] text-[var(--ink-mid)] mt-2`}>{goal}</p>
+      <p className={`${handText} text-[14px] text-[var(--ink-soft)]`}>{name} · {day}</p>
     </button>
   );
 }
@@ -190,7 +190,7 @@ function Stamp({ item, people, onOpen }: CardProps) {
     <button onClick={onOpen} className="relative block mx-auto text-center py-1" style={{ width: "86%" }}>
       <div
         className="rounded-[10px] px-2.5 py-2"
-        style={{ border: `2px solid ${ink}`, color: ink, boxShadow: `inset 0 0 0 2px #fbf7f1, inset 0 0 0 3px ${ink}`, opacity: 0.88 }}
+        style={{ border: `2px solid ${ink}`, color: ink, boxShadow: `inset 0 0 0 2px var(--paper-deep), inset 0 0 0 3px ${ink}`, opacity: 0.88 }}
       >
         <p className="font-mono text-[9px] tracking-[0.2em] uppercase">✓ done · {date}</p>
         <p className="font-mono text-[12px] font-bold tracking-[0.06em] uppercase leading-tight mt-0.5 line-clamp-2" dir="auto">{goal}</p>
@@ -242,7 +242,7 @@ function CheckInCard(props: CardProps) {
   const gap = between(r, 14, 30);
   return (
     <div
-      className={enter}
+      className={`relative ${enter}`}
       style={{ transform: `translateX(${nudge}px) rotate(${tilt}deg)`, marginTop: gap }}
     >
       {variant === "polaroid" && <Polaroid {...props} />}
@@ -250,7 +250,24 @@ function CheckInCard(props: CardProps) {
       {variant === "index" && <IndexCard {...props} />}
       {variant === "sticky" && <StickyNote {...props} />}
       {variant === "stamp" && <Stamp {...props} />}
+      <ReactionBadge item={props.item} />
     </div>
+  );
+}
+
+// The reactions on a check-in, pinned to the card's corner like a sticker.
+function ReactionBadge({ item }: { item: CardProps["item"] }) {
+  const rs = item.c.completion_reactions;
+  if (!rs?.length) return null;
+  return (
+    <span
+      aria-label={`Reactions ${rs.map((r) => r.emoji).join(" ")}`}
+      className="pointer-events-none absolute -bottom-2 -right-1 flex items-center gap-0.5 rounded-full bg-[var(--paper)] border border-[var(--paper-line)] px-1.5 py-0.5 text-[13px] leading-none shadow-sm"
+    >
+      {rs.map((r) => (
+        <span key={r.user_id}>{r.emoji}</span>
+      ))}
+    </span>
   );
 }
 
@@ -266,8 +283,9 @@ function WidePrint(props: CardProps) {
   const r = seeded(props.item.id + ":place");
   const side = r() < 0.5 ? "mr-auto" : "ml-auto";
   return (
-    <div className={`w-[86%] ${side} ${enter}`} style={{ transform: `rotate(${between(r, -2.2, 2.2)}deg)`, marginTop: between(r, 18, 30) }}>
+    <div className={`relative w-[86%] ${side} ${enter}`} style={{ transform: `rotate(${between(r, -2.2, 2.2)}deg)`, marginTop: between(r, 18, 30) }}>
       <Polaroid {...props} />
+      <ReactionBadge item={props.item} />
     </div>
   );
 }
@@ -359,8 +377,8 @@ const DreamSpread = forwardRef<HTMLElement, {
         ))}
 
         {hasPhoto ? (
-          <div className="relative mx-auto w-[92%] bg-white p-2 pb-2.5 shadow-[0_1px_3px_rgba(60,40,20,0.18)]" style={{ transform: `rotate(${between(r, -2, 2)}deg)` }}>
-            <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
+          <div className="relative mx-auto w-[92%] bg-[var(--photo-frame)] p-2 pb-2.5 shadow-[0_1px_3px_rgba(60,40,20,0.18)]" style={{ transform: `rotate(${between(r, -2, 2)}deg)` }}>
+            <div className="overflow-hidden bg-[var(--paper-line)]" style={{ aspectRatio: aspect }}>
               <Photo path={d.achieved_photo_path!} className="w-full h-full object-cover" />
             </div>
             {/* Wax seal */}
@@ -377,28 +395,28 @@ const DreamSpread = forwardRef<HTMLElement, {
             </div>
           </div>
         ) : uploading ? (
-          <div className="mx-auto w-[92%] bg-white p-2">
+          <div className="mx-auto w-[92%] bg-[var(--photo-frame)] p-2">
             <Developing aspect={aspect} />
           </div>
         ) : null}
 
         <h3
-          className={`font-[family-name:var(--font-instrument-serif)] italic text-center text-[#2B221B] leading-[1.05] ${hasPhoto ? "text-[30px] mt-6" : "text-[38px] mt-3"}`}
+          className={`font-[family-name:var(--font-instrument-serif)] italic text-center text-[var(--ink)] leading-[1.05] ${hasPhoto ? "text-[30px] mt-6" : "text-[38px] mt-3"}`}
           dir="auto"
         >
           {d.title}
         </h3>
         {d.achieved_note && (
-          <p className="font-hand text-[21px] leading-[1.15] text-center text-[#5A4636] mt-2 px-2" dir="auto">
+          <p className="font-hand text-[21px] leading-[1.15] text-center text-[var(--ink-mid)] mt-2 px-2" dir="auto">
             “{d.achieved_note}”
           </p>
         )}
         <div className="flex items-center justify-center gap-2 mt-4">
-          <span className="h-px w-8 bg-[#B89F86]" />
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#8A735E] font-semibold">
+          <span className="h-px w-8 bg-[var(--ink-faint)]" />
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--ink-soft)] font-semibold">
             {date} · {who}
           </p>
-          <span className="h-px w-8 bg-[#B89F86]" />
+          <span className="h-px w-8 bg-[var(--ink-faint)]" />
         </div>
       </button>
     </article>
@@ -411,7 +429,7 @@ function MonthHeader({ date, count }: { date: Date; count: number }) {
   return (
     <div className="px-6 pt-10 pb-1 flex items-end gap-2">
       <div className="relative">
-        <h2 className="font-hand text-[40px] leading-none text-[#3B332C]">{format(date, "MMMM")}</h2>
+        <h2 className="font-hand text-[40px] leading-none text-[var(--ink)]">{format(date, "MMMM")}</h2>
         <svg aria-hidden viewBox="0 0 140 10" className="absolute -bottom-2 left-0 w-full h-2.5" preserveAspectRatio="none">
           <path d="M2 6 C 20 1, 40 9, 60 5 S 100 2, 138 6" stroke="var(--primary)" strokeOpacity="0.55" strokeWidth="2" fill="none" strokeLinecap="round" />
         </svg>

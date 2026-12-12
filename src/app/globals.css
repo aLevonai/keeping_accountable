@@ -14,6 +14,69 @@
   --success: #5A8A6A;
   --success-light: #E8F2EC;
   --nav-bg: rgba(248,244,240,0.94);
+  --danger: #B83A26;
+
+  /* Paper & ink: the scrapbook palette used by cards, notes and the journal */
+  --paper: #FFFDF8;
+  --paper-deep: #F6F0E7;
+  --paper-line: #EDE6DD;
+  --photo-frame: #FFFFFF;
+  --kraft: #F1E4CF;
+  --ink: #3B332C;
+  --ink-mid: #6E6053;
+  --ink-soft: #8A7B6E;
+  --ink-faint: #CFC6BC;
+  --hand-ink: #2F3A56;
+  --partner-ink: #2F4A5E;
+  --partner-wash: #DCE8F2;
+  --partner-wash-deep: #CEDCE8;
+  --partner-paper: #F4F8FB;
+  --sticky-1: #FFF1B8;
+  --sticky-2: #FAD9CF;
+  --sticky-3: #D6EDDC;
+  --sticky-4: #D7E6F2;
+  --sticky-5: #EFE0F5;
+  color-scheme: light;
+}
+
+/* Dark mode: warm, low-glare paper for night. Follows the phone's setting
+   unless the user picked Light or Dark in Profile (data-theme on <html>). */
+:root[data-theme="dark"] {
+  --background: #1B1714;
+  --surface: #26211D;
+  --surface-alt: #2E2823;
+  --foreground: #F1E9DF;
+  --muted: #B3A496;
+  --border: #3A332C;
+  --primary: #D9825F;
+  --primary-light: #3D2A21;
+  --partner-accent: #7AA6C4;
+  --partner-light: #1F2C36;
+  --success: #7DB08D;
+  --success-light: #1F2E24;
+  --nav-bg: rgba(27,23,20,0.94);
+  --danger: #E57C63;
+
+  --paper: #2A2420;
+  --paper-deep: #1E1A17;
+  --paper-line: #3A322B;
+  --photo-frame: #3A332C;
+  --kraft: #3A2F24;
+  --ink: #EDE3D6;
+  --ink-mid: #C7B8A8;
+  --ink-soft: #A8998A;
+  --ink-faint: #6B5F54;
+  --hand-ink: #C9D4EE;
+  --partner-ink: #BFD6E8;
+  --partner-wash: #22303B;
+  --partner-wash-deep: #1B2731;
+  --partner-paper: #1F262C;
+  --sticky-1: #4A4128;
+  --sticky-2: #4A3029;
+  --sticky-3: #2B3F30;
+  --sticky-4: #2A3846;
+  --sticky-5: #3D3046;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -29,6 +92,9 @@
   --color-partner-light: var(--partner-light);
   --color-success: var(--success);
   --color-success-light: var(--success-light);
+  --color-danger: var(--danger);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --font-instrument-serif: 'Instrument Serif', Georgia, serif;
   --font-dm-sans: 'DM Sans', system-ui, sans-serif;
 }
@@ -72,7 +138,7 @@ body {
 
 /* Warm paper with grain and a faint dot grid */
 .paper-bg {
-  background-color: #F6F0E7;
+  background-color: var(--paper-deep);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(rgba(120, 90, 60, 0.09) 1px, transparent 1.3px);
@@ -81,7 +147,7 @@ body {
 
 /* Kraft card stock for dream spreads */
 .kraft-paper {
-  background-color: #F1E4CF;
+  background-color: var(--kraft);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.15 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),
     linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
@@ -146,4 +212,10 @@ body {
   .animate-highlight {
     animation: none;
   }
+}
+
+/* In dark mode the photo-like grain reads as noise; soften it. */
+:root[data-theme="dark"] .paper-bg,
+:root[data-theme="dark"] .kraft-paper {
+  background-blend-mode: soft-light;
 }
