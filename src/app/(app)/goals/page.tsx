@@ -49,7 +49,7 @@ function GoalCard({
   return (
     <div className="relative mx-5 mb-6" style={{ transform: `rotate(${tilt}deg)` }}>
       <div
-        className="relative shadow-[0_2px_5px_rgba(60,40,20,0.12),0_12px_20px_-14px_rgba(60,40,20,0.35)]"
+        className="relative shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.3)]"
         style={{
           // Index card: red header rule, faint blue lines below.
           background: p.isPartners

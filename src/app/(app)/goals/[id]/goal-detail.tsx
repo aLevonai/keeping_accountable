@@ -138,7 +138,7 @@ function HistoryCard({
 
   return (
     <div
-      className={`relative ${media || uploading ? "bg-white p-2 pb-1" : "bg-[#FFFDF8]"} shadow-[0_2px_5px_rgba(60,40,20,0.12),0_10px_18px_-12px_rgba(60,40,20,0.3)]`}
+      className={`relative ${media || uploading ? "bg-white p-2 pb-1" : "bg-[#FFFDF8]"} shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.28)]`}
       style={{
         transform: `rotate(${between(r, -1.4, 1.4)}deg)`,
         ...(media || uploading ? {} : { backgroundImage: "repeating-linear-gradient(#FFFDF8 0 23px, rgba(120,160,200,0.25) 23px 24px)" }),

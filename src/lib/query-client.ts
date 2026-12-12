@@ -1,5 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
+import type { PersistedClient } from "@tanstack/react-query-persist-client";
 
 export const CACHE_STORAGE_KEY = "checkmate-query-cache";
 // Bump when a persisted query's shape changes so old caches are discarded.
@@ -33,6 +34,10 @@ export function makePersister() {
     // Writing the cache is a synchronous JSON.stringify + localStorage write on
     // the main thread; batch bursts (tab switch refetches, realtime) into one.
     throttleTime: 3000,
+    // Keep only the newest journal page on disk. Older pages reload as you
+    // scroll, and saving every loaded page made each write (and each cold
+    // start's parse) grow with how far back you'd scrolled.
+    serialize: (client) => JSON.stringify(trimInfinitePages(client)),
   });
 }
 
@@ -42,4 +47,27 @@ export function clearPersistedCache() {
   } catch {
     // ignore
   }
+}
+
+type InfiniteData = { pages: unknown[]; pageParams: unknown[] };
+
+function isInfinite(data: unknown): data is InfiniteData {
+  return (
+    !!data &&
+    typeof data === "object" &&
+    Array.isArray((data as InfiniteData).pages) &&
+    Array.isArray((data as InfiniteData).pageParams)
+  );
+}
+
+function trimInfinitePages(client: PersistedClient): PersistedClient {
+  const queries = client.clientState.queries.map((q) => {
+    const data = q.state.data;
+    if (q.queryKey[0] !== "journal" || !isInfinite(data) || data.pages.length <= 1) return q;
+    return {
+      ...q,
+      state: { ...q.state, data: { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) } },
+    };
+  });
+  return { ...client, clientState: { ...client.clientState, queries } };
 }

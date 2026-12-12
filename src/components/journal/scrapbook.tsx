@@ -79,7 +79,7 @@ function Polaroid({ item, people, onOpen }: CardProps) {
   const { name, day, goal, note } = captionBits(item, people);
   const aspect = photoAspect(item, r);
   return (
-    <button onClick={onOpen} className="relative block w-full text-left bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_2px_6px_rgba(60,40,20,0.14),0_10px_24px_-12px_rgba(60,40,20,0.3)]">
+    <button onClick={onOpen} className="relative block w-full text-left bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
       <Tapes r={r} />
       {media ? (
         <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
@@ -108,7 +108,7 @@ function Print({ item, people, onOpen }: CardProps) {
   const labelTilt = between(r, -4, 3);
   return (
     <button onClick={onOpen} className="relative block w-full text-left">
-      <div className="relative bg-white p-[4px] shadow-[0_2px_5px_rgba(60,40,20,0.16),0_12px_22px_-14px_rgba(60,40,20,0.35)]">
+      <div className="relative bg-white p-[4px] shadow-[0_1px_2px_rgba(60,40,20,0.18),0_6px_10px_-6px_rgba(60,40,20,0.32)]">
         <Tapes r={r} />
         {media ? (
           <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
@@ -142,7 +142,7 @@ function IndexCard({ item, people, onOpen }: CardProps) {
   return (
     <button
       onClick={onOpen}
-      className="relative block w-full text-left px-3 pt-2.5 pb-3 shadow-[0_2px_5px_rgba(60,40,20,0.12)]"
+      className="relative block w-full text-left px-3 pt-2.5 pb-3 shadow-[0_1px_3px_rgba(60,40,20,0.14)]"
       style={{
         background:
           "linear-gradient(90deg, transparent 20px, rgba(214,120,120,0.45) 20px 21px, transparent 21px), repeating-linear-gradient(#FFFDF8 0 21px, rgba(120,160,200,0.32) 21px 22px)",
@@ -167,7 +167,7 @@ function StickyNote({ item, people, onOpen }: CardProps) {
       className="relative block w-full text-left px-3.5 pt-4 pb-3.5"
       style={{
         background: `linear-gradient(180deg, ${color} 0%, ${color} 82%, color-mix(in srgb, ${color} 88%, #b09060) 100%)`,
-        boxShadow: "0 1px 2px rgba(0,0,0,0.08), 0 14px 18px -14px rgba(60,40,20,0.45)",
+        boxShadow: "0 1px 2px rgba(0,0,0,0.08), 0 8px 10px -8px rgba(60,40,20,0.4)",
         borderBottomRightRadius: "18px 6px",
       }}
     >
@@ -325,7 +325,7 @@ const DreamSpread = forwardRef<HTMLElement, {
     >
       <button
         onClick={onOpen}
-        className="relative block w-full text-left px-5 pt-8 pb-6 kraft-paper shadow-[0_3px_8px_rgba(60,40,20,0.16),0_22px_40px_-22px_rgba(60,40,20,0.5)]"
+        className="relative block w-full text-left px-5 pt-8 pb-6 kraft-paper shadow-[0_1px_3px_rgba(60,40,20,0.18),0_10px_14px_-10px_rgba(60,40,20,0.4)]"
       >
         <Tape r={r} style={{ top: -8, left: -14, transform: "rotate(-32deg)", width: 64 }} />
         <Tape r={r} style={{ top: -8, right: -14, transform: "rotate(32deg)", width: 64 }} />
@@ -359,7 +359,7 @@ const DreamSpread = forwardRef<HTMLElement, {
         ))}
 
         {hasPhoto ? (
-          <div className="relative mx-auto w-[92%] bg-white p-2 pb-2.5 shadow-[0_2px_6px_rgba(60,40,20,0.18)]" style={{ transform: `rotate(${between(r, -2, 2)}deg)` }}>
+          <div className="relative mx-auto w-[92%] bg-white p-2 pb-2.5 shadow-[0_1px_3px_rgba(60,40,20,0.18)]" style={{ transform: `rotate(${between(r, -2, 2)}deg)` }}>
             <div className="overflow-hidden bg-[#EDE6DD]" style={{ aspectRatio: aspect }}>
               <Photo path={d.achieved_photo_path!} className="w-full h-full object-cover" />
             </div>

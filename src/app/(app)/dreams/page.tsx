@@ -62,7 +62,7 @@ function DreamPostcard({
 
   return (
     <article className="relative mx-5 mb-7" style={{ transform: `rotate(${between(r, -1.6, 1.6)}deg)` }}>
-      <div className="relative bg-[#FBF6EE] px-4 pt-4 pb-3.5 shadow-[0_2px_5px_rgba(60,40,20,0.13),0_14px_22px_-14px_rgba(60,40,20,0.35)]">
+      <div className="relative bg-[#FBF6EE] px-4 pt-4 pb-3.5 shadow-[0_1px_2px_rgba(60,40,20,0.14),0_6px_10px_-6px_rgba(60,40,20,0.3)]">
         {/* Postcard divider + address lines on the right half */}
         <div aria-hidden className="absolute top-4 bottom-14 left-[60%] w-px bg-[rgba(138,115,94,0.25)]" />
         <div aria-hidden className="absolute right-4 left-[64%] top-[78px] flex flex-col gap-[14px]">

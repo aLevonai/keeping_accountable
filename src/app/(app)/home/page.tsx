@@ -90,7 +90,7 @@ function WeekCard({ mine, theirs, selfName, partner, allDone, hasGoals }: {
   return (
     <section className="relative mx-5 mt-5">
       {/* drop-shadow (not box-shadow) so the shadow follows the torn edge */}
-      <div style={{ filter: "drop-shadow(0 2px 3px rgba(60,40,20,0.12)) drop-shadow(0 10px 14px rgba(60,40,20,0.08))" }}>
+      <div style={{ filter: "drop-shadow(0 3px 4px rgba(60,40,20,0.14))" }}>
         <div
           className="bg-[#FFFEFB] px-5 pt-6 pb-9"
           style={{ transform: "rotate(-0.8deg)", clipPath: tornBottom("week-card") }}
@@ -197,7 +197,7 @@ function LatestMemory({ c, author }: { c: JournalCompletion; author: string }) {
   return (
     <Link
       href={`/journal?open=${c.id}`}
-      className="relative block bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_2px_6px_rgba(60,40,20,0.16),0_12px_22px_-12px_rgba(60,40,20,0.35)] active:scale-[0.98] transition-transform"
+      className="relative block bg-[#FFFEFB] p-[7px] pb-2.5 shadow-[0_1px_2px_rgba(60,40,20,0.16),0_6px_10px_-6px_rgba(60,40,20,0.32)] active:scale-[0.98] transition-transform"
       style={{ transform: `rotate(${between(r, -4, -1.5)}deg)` }}
     >
       <Tapes r={r} />
