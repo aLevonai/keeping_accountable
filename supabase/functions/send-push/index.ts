@@ -134,6 +134,6 @@ Deno.serve(async (req) => {
     return json({ ok: true, sent });
   } catch (err) {
     console.error("send-push error:", err);
-    return json({ error: String(err) }, 500);
+    return json({ error: "internal error" }, 500);
   }
 });

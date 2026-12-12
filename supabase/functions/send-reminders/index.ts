@@ -63,9 +63,33 @@ function localClock(now: Date, tz: string): { minutes: number; dow: number } {
   return { minutes: hour * 60 + parseInt(parts.minute ?? "0"), dow: dayMap[parts.weekday ?? ""] ?? 0 };
 }
 
-Deno.serve(async () => {
+function tokenRole(header: string | null): string | null {
+  const token = header?.startsWith("Bearer ") ? header.slice(7) : "";
+  const payload = token.split(".")[1];
+  if (!payload) return null;
+  try {
+    const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
+    return (JSON.parse(json) as { role?: string }).role ?? null;
+  } catch {
+    return null;
+  }
+}
+
+Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+  // Only the scheduled job (which sends the service key) may run this. The
+  // public anon key also passes the gateway's JWT check, so without this
+  // anyone could fire everyone's reminders over and over.
+  // The gateway (verify_jwt) has already checked the token's signature, so
+  // reading its role claim here is safe.
+  if (tokenRole(req.headers.get("Authorization")) !== "service_role") {
+    return new Response(JSON.stringify({ error: "unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   const supabase = createClient(supabaseUrl, serviceKey);
 
   const { data: rows } = await supabase

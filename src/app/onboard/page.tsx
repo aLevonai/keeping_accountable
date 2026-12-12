@@ -84,6 +84,22 @@ export default function OnboardPage() {
     setLoading(false);
   }
 
+  // Pre-0012 join path. Remove once migration 0012 is applied everywhere.
+  async function legacyJoin(code: string, userId: string): Promise<true | string> {
+    const { data: invite } = await supabase
+      .from("couple_invites")
+      .select("*")
+      .eq("code", code)
+      .is("accepted_at", null)
+      .gt("expires_at", new Date().toISOString())
+      .maybeSingle();
+    if (!invite) return "Code not found or expired. Double-check with your partner.";
+    const { error } = await supabase.from("couple_members").insert({ couple_id: invite.couple_id, user_id: userId });
+    if (error) return "Couldn't join — this couple may already be full.";
+    await supabase.from("couple_invites").update({ accepted_at: new Date().toISOString() }).eq("id", invite.id);
+    return true;
+  }
+
   async function handleJoinCouple() {
     setLoading(true);
     setError("");
@@ -94,28 +110,31 @@ export default function OnboardPage() {
       return;
     }
 
-    const { data: invite } = await supabase
-      .from("couple_invites")
-      .select("*")
-      .eq("code", inviteCode.trim().toUpperCase())
-      .is("accepted_at", null)
-      .gt("expires_at", new Date().toISOString())
-      .maybeSingle();
+    // Joining goes through one database function that checks the code and
+    // adds you to the couple in a single step (migration 0012).
+    const code = inviteCode.trim().toUpperCase();
+    const { error: rpcError } = await supabase.rpc("join_couple", { p_code: code });
 
-    if (!invite) {
-      setError("Code not found or expired. Double-check with your partner.");
-      setLoading(false);
-      return;
-    }
-
-    const [{ error: joinError }] = await Promise.all([
-      supabase.from("couple_members").insert({ couple_id: invite.couple_id, user_id: user.id }),
-      supabase.from("couple_invites").update({ accepted_at: new Date().toISOString() }).eq("id", invite.id),
-    ]);
-    if (joinError) {
-      setError("Couldn't join — this couple may already be full.");
-      setLoading(false);
-      return;
+    if (rpcError) {
+      // Function not deployed yet: fall back to the old two-step join.
+      if (rpcError.code === "PGRST202" || rpcError.code === "42883") {
+        const joined = await legacyJoin(code, user.id);
+        if (joined !== true) {
+          setError(joined);
+          setLoading(false);
+          return;
+        }
+      } else {
+        setError(
+          rpcError.code === "P0002"
+            ? "Code not found or expired. Double-check with your partner."
+            : rpcError.code === "P0001"
+              ? "You're already paired with someone."
+              : "Couldn't join — this couple may already be full."
+        );
+        setLoading(false);
+        return;
+      }
     }
 
     takePendingInvite();
