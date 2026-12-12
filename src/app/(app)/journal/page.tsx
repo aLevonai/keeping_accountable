@@ -41,7 +41,12 @@ function Journal() {
   }
   const [who, setWho] = useState<"all" | "me" | "partner">("all");
   const highlightRef = useRef<HTMLElement>(null);
-  const sentinel = useRef<HTMLDivElement>(null);
+  // Held in state (not a ref) so the infinite-scroll observer re-attaches when
+  // the sentinel first appears. With a ref, opening the app straight onto the
+  // journal showed the loading skeleton first, the observer found no sentinel,
+  // and nothing re-ran it — so older entries never loaded and the page just
+  // stopped.
+  const [sentinel, setSentinel] = useState<HTMLDivElement | null>(null);
 
   const completions = q.data?.pages.flat() ?? [];
   const oldestLoaded = completions[completions.length - 1]?.completed_at;
@@ -65,15 +70,14 @@ function Journal() {
   // Infinite scroll.
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = q;
   useEffect(() => {
-    const el = sentinel.current;
-    if (!el || !hasNextPage) return;
+    if (!sentinel || !hasNextPage || isFetchingNextPage) return;
     const io = new IntersectionObserver(
-      (entries) => { if (entries[0].isIntersecting && !isFetchingNextPage) void fetchNextPage(); },
+      (entries) => { if (entries[0].isIntersecting) void fetchNextPage(); },
       { rootMargin: "800px 0px" }
     );
-    io.observe(el);
+    io.observe(sentinel);
     return () => io.disconnect();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+  }, [sentinel, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const hasItems = allItems.length > 0;
   useEffect(() => {
@@ -165,7 +169,7 @@ function Journal() {
         />
       )}
 
-      <div ref={sentinel} className="h-10" />
+      <div ref={setSentinel} className="h-10" />
       {isFetchingNextPage && (
         <p className="font-hand text-[18px] text-muted text-center">turning the page…</p>
       )}

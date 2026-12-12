@@ -477,7 +477,13 @@ export function Scrapbook({
   return (
     <div>
       {months.map((m) => (
-        <section key={m.key} style={{ contentVisibility: "auto", containIntrinsicSize: "auto 1400px" }}>
+        // Months off screen skip rendering. Their placeholder height is a rough
+        // guess from the number of entries (it was a flat 1400px, so a short
+        // month made the page jump and the scroll bar lie until it rendered).
+        <section
+          key={m.key}
+          style={{ contentVisibility: "auto", containIntrinsicSize: `auto ${Math.min(1400, 140 + Math.ceil(m.items.length / 2) * 240)}px` }}
+        >
           <MonthHeader date={m.date} count={m.items.length} />
           {toBlocks(m.items).map((b) =>
             b.type === "grid" ? (

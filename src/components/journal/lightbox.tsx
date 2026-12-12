@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { X, Trash2, ImageOff } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
 import { authorName, type JournalItem, type People } from "@/components/journal/scrapbook";
+import { useScrollLock } from "@/utils/scroll-lock";
 
 // Full-screen viewer for journal entries: swipe sideways between entries,
 // swipe down (or tap ×) to close.
@@ -31,20 +32,27 @@ export function Lightbox({
   const start = useRef<{ x: number; y: number; axis: "x" | "y" | null } | null>(null);
   const item = items[index];
 
+  // Lock the page once for as long as the viewer is open. (This used to be
+  // redone on every render of the journal, because onClose/onIndex are new
+  // functions each time, toggling the page's scrolling off and on repeatedly.)
+  useScrollLock(true);
+
+  // Keyboard navigation reads the latest props through a ref, so the listener
+  // is attached once.
+  const latest = useRef({ index, count: items.length, onClose, onIndex });
   useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    latest.current = { index, count: items.length, onClose, onIndex };
+  });
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const { index, count, onClose, onIndex } = latest.current;
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight" && index < items.length - 1) onIndex(index + 1);
+      if (e.key === "ArrowRight" && index < count - 1) onIndex(index + 1);
       if (e.key === "ArrowLeft" && index > 0) onIndex(index - 1);
     };
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [index, items.length, onClose, onIndex]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   if (!item || typeof document === "undefined") return null;
 
@@ -81,8 +89,10 @@ export function Lightbox({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[85] flex flex-col text-[#F6EFE7]"
-      style={{ background: `rgba(20,16,13,${fade})` }}
+      className="fixed inset-0 z-[85] flex flex-col text-[#F6EFE7] overscroll-contain"
+      // The viewer handles its own swipes; stop them from also dragging the
+      // journal page underneath.
+      style={{ background: `rgba(20,16,13,${fade})`, touchAction: "none" }}
       role="dialog"
       aria-modal="true"
       aria-label={title}

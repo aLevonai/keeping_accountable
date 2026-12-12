@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useScrollLock } from "@/utils/scroll-lock";
 
 // Bottom sheet — the in-app replacement for window.confirm/alert, which in an
 // installed iOS PWA render as system dialogs showing the site URL.
@@ -32,16 +33,13 @@ export function Sheet({
     return () => { cancelAnimationFrame(hide); clearTimeout(t); };
   }, [open]);
 
+  useScrollLock(open);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
   if (!mounted || typeof document === "undefined") return null;
@@ -54,7 +52,7 @@ export function Sheet({
         onClick={onClose}
       />
       <div
-        className="absolute left-0 right-0 bottom-0 bg-surface rounded-t-[22px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)] transition-transform duration-[240ms] ease-out max-h-[92vh] overflow-y-auto"
+        className="absolute left-0 right-0 bottom-0 bg-surface rounded-t-[22px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)] transition-transform duration-[240ms] ease-out max-h-[92vh] overflow-y-auto overscroll-contain"
         style={{
           transform: visible ? "translateY(0)" : "translateY(100%)",
           paddingBottom: "calc(env(safe-area-inset-bottom) + 16px)",
